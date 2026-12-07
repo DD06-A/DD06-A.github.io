@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Boi Christmas Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  playful, festive, but framed like the portfolio
+   IDEA   a gallery wall: Deia's p5.js card hung in the middle of the blush page
+   PICTURE the game canvas itself, as large as the screen allows
+   COLOUR pale blush ground, #FFB2B2 glow, navy ink
+   TYPE   Fraunces + DM Sans, as on the portfolio
+   LAYOUT title row, canvas centred, walk buttons under it on touch screens */
+:root{color-scheme:light;--bg:#fff6f6;--ink:#141b3a;--soft:#4b5068;--line:#f0d3d6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) radial-gradient(farthest-side at 50% 45%,#ffb2b2 0%,#fcc6c7 28%,#f9d6d7 55%,#fbe6e6 75%,transparent 100%) no-repeat;background-size:100% 100%;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:clamp(14px,2.5vw,28px) max(4vw,12px) 24px}
+header{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:14px}
+.home{align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:10px}
+.brand{display:block;width:clamp(52px,5.4vw,72px);border-radius:50%}
+.brand img{width:100%;height:auto;display:block;filter:contrast(1.12) drop-shadow(0 4px 8px rgba(214,120,130,.3));transition:transform .2s}
+.brand:hover img{transform:rotate(-6deg) scale(1.06)}
+.back{color:var(--ink);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;min-height:32px;display:inline-flex;align-items:center}
+.back:hover{text-decoration-color:#ffb2b2}
+@media(min-width:1000px){.home{position:absolute;top:clamp(14px,2.5vw,28px);left:max(4vw,12px);margin:0}}
+h1{font:700 clamp(24px,3.4vw,36px)/1.1 Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em}
+header p{margin:0;color:var(--soft);font-size:16px}
+#stage{position:relative;line-height:0}
+#stage canvas{display:block;width:min(700px,92vw,calc((100svh - 300px) * .875))!important;height:auto!important;border-radius:18px;box-shadow:0 18px 40px rgba(214,120,130,.28);image-rendering:pixelated;touch-action:manipulation}
+#loading{font-size:15px;color:var(--soft);padding:40px}
+.how{margin:14px 0 0;color:var(--soft);font-size:15px;text-align:center}
+kbd{font:600 13px "DM Sans",sans-serif;border:1px solid var(--line);background:#fff;border-radius:6px;padding:1px 7px}
+.pad{display:none;gap:16px;margin-top:14px}
+.pad button{width:64px;height:56px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 22px "DM Sans",sans-serif;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.pad button:active{background:var(--ink);color:#fff}
+.pad button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:none),(pointer:coarse){.pad{display:flex}.keys{display:none}}
+.row{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.reset{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 16px "DM Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.reset:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.reset:focus-visible,.more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.more{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px;color:var(--ink);text-decoration:none;font-size:clamp(18px,1.8vw,21px);font-weight:600;min-height:44px}
+.more svg{animation:bob 1.8s ease-in-out infinite;color:var(--ink)}
+.more:hover span{text-decoration:underline;text-underline-offset:5px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.more svg{animation:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+.making{width:100%;max-width:760px;margin-top:clamp(60px,10vh,120px);scroll-margin-top:24px}
+.making h2{font:700 clamp(36px,5vw,60px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 20px;text-align:center;color:var(--ink);background:linear-gradient(180deg,rgba(20,27,58,.38) 0%,rgba(20,27,58,.78) 45%,#141b3a 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+.mcard h3{font:700 clamp(22px,2.4vw,30px)/1.15 Fraunces,Georgia,serif;margin:1.2em 0 .4em;color:var(--ink)}
+.mcard h3:first-child{margin-top:0}
+.mcard p{margin:0 0 1em;font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:#262b45}
+.mcard p:last-child{margin-bottom:0}
+.mcard{padding:clamp(20px,3vw,40px);border-radius:clamp(26px,3vw,44px);background:rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(214,120,130,.12)}
+footer{margin-top:48px;font-size:14px;color:var(--soft)}
+footer a{color:var(--ink);text-underline-offset:4px}
+</style>
+</head>
+<body>
+<nav class="home" aria-label="Portfolio">
+  <a class="brand" href="../" aria-label="Deia Duval portfolio, home"><img src="assets/logo.webp" width="640" height="616" alt=""></a>
+  <a class="back" href="../">← Back to home</a>
+</nav>
+<header>
+  <h1>Christmas card</h1>
+  <p>A p5.js game by Deia Duval</p>
+</header>
+<div id="stage"><div id="loading">Loading the card…</div></div>
+<div class="row"><button type="button" class="reset" id="reset"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Restart</button></div>
+<p class="how"><span class="keys">Click the card, then use <kbd>←</kbd> <kbd>→</kbd> to walk. </span>Click the dialogue box to continue.</p>
+<div class="pad" aria-label="Walk controls">
+  <button type="button" id="goLeft" aria-label="Walk left">←</button>
+  <button type="button" id="goRight" aria-label="Walk right">→</button>
+</div>
+<a class="more" href="#making" id="more"><span>Scroll down to see how I made it</span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<section class="making" id="making" aria-labelledby="mk">
+  <h2 id="mk">How I made it</h2>
+  <div class="mcard">
+    <h3>Why the design</h3>
+    <p>This Christmas card was an optional task, but I wanted to challenge myself to make something that was not only interactive but memorable. I was inspired by the University's love for Long Boi, the famously tall duck who roamed around campus, so I made him the main character. I wanted a positive twist, where he finally finds his way back home and is greeted by his statue.</p>
+    <h3>How it works</h3>
+    <p>I built the card in JavaScript using p5.js. Long Boi's walk is a frame-by-frame animation of his legs, and the snow uses for loops to move each flake down the screen. To switch between scenes, I used concepts from my first-year programming module to fade each background out pixel by pixel, so the transitions feel smooth.</p>
+    <p>As this was my first ever coding project, I know it's a little rough around the edges, but I hope the storytelling and thought behind it shine through.</p>
+  </div>
+</section>
+
+<footer>Code on <a href="https://github.com/DD06-A/XmasCardCompetition">GitHub</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.5.0/p5.min.js"></script>
+<script src="sketch.js"></script>
+<script>
+{
+  const stage = document.getElementById('stage');
+  const grab = () => {
+    const c = document.querySelector('body > canvas, main > canvas');
+    if (!c) return requestAnimationFrame(grab);
+    document.getElementById('loading')?.remove();
+    stage.appendChild(c);
+    c.setAttribute('tabindex', '0');
+    c.setAttribute('aria-label', 'Christmas card game: help Long Boi the goose get back to the University of York');
+  };
+  addEventListener('load', () => requestAnimationFrame(grab));
+  addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.preventDefault(); });
+  const hold = (btn, dir) => {
+    const down = e => {
+      e.preventDefault();
+      if (typeof duckX === 'undefined') return;
+      if (dir < 0) { duckX -= 30; movingLeft = true; } else { duckX += 30; movingRight = true; }
+      updateWalkingStatus();
+    };
+    const up = () => {
+      if (typeof movingLeft === 'undefined') return;
+      if (dir < 0) movingLeft = false; else movingRight = false;
+      updateWalkingStatus();
+    };
+    btn.addEventListener('pointerdown', down);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => btn.addEventListener(t, up));
+  };
+
+  document.getElementById('reset').addEventListener('click', () => {
+    if (typeof scene === 'undefined') return;
+    scene = 0; nextScene = 1; dialogueIndex = 0; showDialogue = true; showFood = true; fading = false;
+    duckX = 100; movingLeft = false; movingRight = false; isWalking = false; currentFrame = 0; currentDuck = duckImages[0];
+    bg1 = loadImage('assets/bg1.png'); forest1 = loadImage('assets/forest1.png');
+    uniwest = loadImage('assets/uniwest.png'); derwentxmas = loadImage('assets/derwentxmas.png');
+    document.querySelector('#stage canvas')?.focus();
+  });
+  hold(document.getElementById('goLeft'), -1);
+  hold(document.getElementById('goRight'), 1);
+}
+</script>
+</body>
+</html>
